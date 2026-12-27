@@ -150,18 +150,6 @@ figure { min-width: 0; }
   gap: .3rem .9rem;
 }
 .guia-graella span { color: var(--suau); font-size: .79rem; }
-#troba-burundi {
-  padding: .2rem 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: .81rem;
-  font-weight: 650;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  cursor: pointer;
-}
 
 .graella-finestra {
   position: relative;
@@ -203,7 +191,6 @@ figure { min-width: 0; }
 .graella td.inici-periode { border-left: 1px solid var(--linia); }
 .graella .fase-destacada th { color: var(--accent); font-weight: 700; }
 .graella .fase-destacada td { background: #f1e8dd; }
-.graella .any-burundi { color: var(--accent); font-weight: 750; }
 
 /* S'apilen fins a quatre punts per línia dins del botó. Col·locar-los
    a baix dona la mateixa base visual a totes les cel·les d'una fase,
@@ -232,18 +219,6 @@ figure { min-width: 0; }
 .punt { width: 4px; height: 4px; background: #59695b; border-radius: 50%; pointer-events: none; }
 .fase-destacada .punt { background: var(--accent); }
 
-/* La fletxa només marca la cel·la que porta al cas. Queda a la part
-   superior, separada dels punts que representen els onze acords. */
-.cella-burundi { position: relative; background: #eeded4; }
-.cella-burundi::before {
-  content: "↗";
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  color: var(--accent);
-  font-size: .78rem;
-  font-weight: 700;
-}
 /* El JavaScript afegeix aquesta classe a la graella quan s'exclouen
    els locals. S'amaguen els punts corresponents dins de cada cel·la
    i es manté la posició de les columnes i les files. */
@@ -332,7 +307,7 @@ figcaption { padding-top: .55rem; }
 }
 .seleccio[hidden] { display: none; }
 .seleccio-titol { font-weight: 650; }
-#seleccio-recompte, #seleccio-cas { color: var(--suau); font-size: .85rem; }
+#seleccio-recompte { color: var(--suau); font-size: .85rem; }
 /* Els enllaços d'acció tenen el mateix espai perquè siguin fàcils de
    localitzar. El fons fosc assenyala el pas principal i el contorn
    acompanya els accessos opcionals a un cas o a un document. */

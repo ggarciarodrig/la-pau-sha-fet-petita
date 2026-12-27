@@ -13,9 +13,6 @@ const fases = Object.keys(recomptes);
 const faseAltoElFoc = fases.indexOf("Alto el foc");
 // Mateixos períodes que a la PR1. Els extrems compten en la durada.
 const periodesComparacio = [[1990, 2000], [2001, 2015], [2016, 2025]];
-// L'entrada al cas és la cel·la dels alto el foc de 2003. Dins d'aquell grup,
-// el cas documentat és l'acord de Burundi del 16 de novembre.
-const posicioBurundi = [faseAltoElFoc, anys.indexOf(2003)];
 
 // Els recomptes són enters. Les dues mesures del panell mostren sempre
 // un decimal, també quan acaba en zero, amb el format numèric català.
@@ -24,8 +21,6 @@ const decimals = new Intl.NumberFormat("ca", { minimumFractionDigits: 1, maximum
 
 const graella = document.querySelector(".graella");
 const filtreLocals = document.querySelector("#locals");
-const dreceraBurundi = document.querySelector("#troba-burundi");
-const botoBurundi = document.querySelector("#cas-burundi");
 const detallSeleccio = document.querySelector("#detall-seleccio");
 
 // El botó que té el torn de Tab i la selecció es guarden per separat.
@@ -42,11 +37,10 @@ cap.append(document.createElement("th"));
 for (const any of anys) {
   const etiqueta = document.createElement("th");
   etiqueta.scope = "col";
-  etiqueta.classList.toggle("any-burundi", any === anys[posicioBurundi[1]]);
   const textAny = document.createElement("span");
   textAny.textContent = any;
   etiqueta.append(textAny);
-  if (![1990, 1995, 2000, 2003, 2010, 2015, 2020, 2025].includes(any)) {
+  if (![1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025].includes(any)) {
     etiqueta.classList.add("any-sense-etiqueta");
   }
   cap.append(etiqueta);
@@ -72,9 +66,6 @@ const botons = fases.map((fase, fila) => {
     const boto = document.createElement("button");
     boto.type = "button";
     boto.className = "cella";
-    // Marquem el grup que conté l'acord. La cel·la representa els onze
-    // alto el foc del 2003. El punt concret de Burundi es veu a la cronologia.
-    boto.classList.toggle("cella-burundi", fila === posicioBurundi[0] && columna === posicioBurundi[1]);
     boto.tabIndex = -1;
     boto.setAttribute("aria-pressed", "false");
     boto.addEventListener("click", () => selecciona(fila, columna));
@@ -158,18 +149,10 @@ function selecciona(fila, columna) {
   mostraSeleccio();
 }
 
-/**
- * Comprova si la selecció és la cel·la d'alto el foc del 2003. És el grup
- * que conté l'acord de Burundi usat a la comparació documental.
- * @returns {boolean} Si s'ha de mostrar l'enllaç al cas de Burundi.
- */
-function esBurundi() {
-  return seleccio[0] === posicioBurundi[0] && seleccio[1] === posicioBurundi[1];
-}
 
 /**
  * Reescriu el detall de sota la graella a partir de la selecció i del
- * filtre actuals. Mostra l'accés documental quan correspon a Burundi.
+ * filtre actuals.
  * Es crida tant en seleccionar una cel·la com en canviar el filtre.
  */
 function mostraSeleccio() {
@@ -180,9 +163,6 @@ function mostraSeleccio() {
   const unitat = total === 1 ? "acord" : "acords";
   document.querySelector("#seleccio-titol").textContent = `${anys[columna]} · ${fase}`;
   document.querySelector("#seleccio-recompte").textContent = `${enters.format(total)} ${unitat} ${filtreLocals.checked ? "amb" : "sense"} els locals.`;
-  const mostraCas = esBurundi();
-  document.querySelector("#seleccio-cas").hidden = !mostraCas;
-  botoBurundi.hidden = !mostraCas;
   detallSeleccio.hidden = false;
 }
 
@@ -279,9 +259,8 @@ function actualitzaFiltre() {
       // de pantalla. Totes dues etiquetes fan servir el filtre actual.
       const boto = botons[fila][columna];
       const etiqueta = `${any}, ${fase}, ${enters.format(total)} ${unitat}`;
-      const cas = boto.classList.contains("cella-burundi") ? ". Entrada al cas de Burundi." : "";
-      boto.setAttribute("aria-label", etiqueta + cas);
-      boto.title = etiqueta + cas;
+      boto.setAttribute("aria-label", etiqueta);
+      boto.title = etiqueta;
     }
   }
   document.querySelector("#total-vista").textContent = `${enters.format(totalVista)} acords a la vista.`;
@@ -296,13 +275,6 @@ for (const radio of document.querySelectorAll('input[name="unitat"]')) {
   radio.addEventListener("change", () => mostraComparacio());
 }
 
-// La drecera situa el lector a la cel·la, amb els anys veïns a la vista.
-// A partir d'aquí, el pas cap a la cronologia és el mateix que amb un clic.
-dreceraBurundi.addEventListener("click", () => {
-  selecciona(...posicioBurundi);
-  botoSeleccionat.focus({ preventScroll: true });
-  botoSeleccionat.scrollIntoView({ block: "nearest", inline: "center" });
-});
 
 // La graella comença sense cap cel·la seleccionada. El primer any dels
 // alto el foc és el punt d'entrada amb Tab, també en pantalles estretes.
