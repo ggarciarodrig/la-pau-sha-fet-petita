@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>La pau s’ha fet petita</title>
+  <link rel="stylesheet" href="estils.css">
+  <!-- Carreguem les dades, construïm les tres vistes interactives i,
+       al final, obrim el capítol indicat a l'adreça. -->
+  <script defer src="dades.js"></script>
+  <script defer src="interaccio.js"></script>
+  <script defer src="alluvial.js"></script>
+  <script defer src="cronologies.js"></script>
+  <script defer src="relat.js"></script>
+</head>
+<body>
+  <main class="pagina">
+    <!-- El títol i l'entradeta expliquen la tesi abans d'entrar a la graella. -->
+    <header id="portada" class="capcalera capitol" aria-labelledby="titol-portada">
+      <div class="capcalera-meta">
+        <span>Acords de pau al món</span>
+        <span>1990–2025 <span aria-hidden="true">/</span> PA-X</span>
+      </div>
+      <div class="cos-portada">
+        <h1 id="titol-portada" tabindex="-1">La pau s’ha fet <em>petita.</em></h1>
+        <p class="entradeta">Com ha canviat la manera de posar la pau per escrit? Seguim els acords registrats a PA-X, de la vista mundial als documents de Burundi.</p>
+        <a class="accio" href="#acords" data-capitol>Comença <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <!-- Cada href apunta a l'id d'un capítol. data-capitol identifica
+         els enllaços que controla relat.js. Els accessos contextuals
+         també poden portar data-acord amb un identificador de PA-X. -->
+    <nav id="capitols-relat" aria-label="Capítols del relat" hidden>
+      <a href="#acords" data-capitol>Vista anual</a>
+      <a href="#processos" data-capitol>Processos</a>
+      <a href="#burundi" data-capitol>Cronologies</a>
+      <a href="#documents" data-capitol>Documents</a>
+    </nav>
+
+    <section id="acords" class="capitol exploracio" aria-labelledby="titol-exploracio" hidden>
+      <header class="capitol-cap">
+        <div>
+          <h2 id="titol-exploracio" tabindex="-1">Menys acords globals. Més pes dels alto el foc al període recent.</h2>
+          <p>Un punt per acord, agrupat per any i fase de negociació. <span id="total-vista"></span></p>
+        </div>
+        <a class="accio" href="#processos" data-capitol>Passa als processos <span aria-hidden="true">→</span></a>
+      </header>
+
+      <div class="filtre-anual">
+        <label class="filtre"><input type="checkbox" id="locals" aria-describedby="definicio-locals"> Inclou els acords locals</label>
+        <p id="definicio-locals" class="ajuda-filtre">Un acord local tracta problemes d’una zona concreta del conflicte.</p>
+      </div>
+
+      <figure class="figura-graella">
+        <!-- Els punts s'apleguen en una taula per any i fase. En pantalles
+             estretes només es desplaça aquesta finestra. -->
+        <div class="graella-finestra">
+          <table class="graella" aria-label="Recompte d’acords per any i fase" aria-describedby="instruccions">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="detall-seleccio" class="seleccio" hidden>
+            <div>
+              <p id="seleccio-titol" class="seleccio-titol"></p>
+              <p id="seleccio-recompte"></p>
+              <p id="seleccio-cas" hidden>Un d’aquests acords es va signar a Burundi el 16 de novembre.</p>
+            </div>
+            <a id="cas-burundi" class="accio-secundaria" href="#burundi" data-capitol data-acord="568" hidden>Segueix l’acord de Burundi →</a>
+          </div>
+        </div>
+        <figcaption class="guia-graella">
+          <span id="instruccions">Selecciona una cel·la per veure’n el recompte. Amb teclat, fes servir les fletxes i Retorn.</span>
+          <button id="troba-burundi" type="button">Localitza l’alto el foc del 2003</button>
+        </figcaption>
+      </figure>
+
+      <section class="panell" aria-labelledby="titol-comparacio">
+        <header class="panell-cap">
+          <div>
+            <h3 id="titol-comparacio">Compara els tres períodes</h3>
+            <p id="abast-periodes" class="abast-periodes"></p>
+          </div>
+          <fieldset>
+            <legend>Unitat dels alto el foc</legend>
+            <div class="unitats">
+              <label><input type="radio" name="unitat" value="proporcio" checked><span>% del total</span></label>
+              <label><input type="radio" name="unitat" value="ritme"><span>Per any</span></label>
+            </div>
+          </fieldset>
+        </header>
+        <div class="grafics-periodes">
+          <figure id="ritme-globals" class="grafic-periodes" aria-live="polite" aria-atomic="true">
+            <figcaption>Acords globals per any</figcaption>
+            <dl class="barres-periodes"></dl>
+            <div class="escala-periodes" aria-hidden="true"><span>0</span><span></span></div>
+          </figure>
+          <figure id="ritme-total" class="grafic-periodes" aria-live="polite" aria-atomic="true">
+            <figcaption>Total d’acords per any</figcaption>
+            <dl class="barres-periodes"></dl>
+            <div class="escala-periodes" aria-hidden="true"><span>0</span><span></span></div>
+          </figure>
+          <!-- Els valors escrits donen la mateixa informació que les barres. -->
+          <div aria-live="polite" aria-atomic="true">
+            <figure id="comparacio-alto-el-foc" class="grafic-periodes grafic-alto-el-foc">
+              <figcaption>Alto el foc</figcaption>
+              <dl class="barres-periodes"></dl>
+              <div class="escala-periodes" aria-hidden="true"><span>0</span><span></span></div>
+            </figure>
+            <p id="lectura" class="lectura"></p>
+          </div>
+        </div>
+      </section>
+      <details class="notes-capitol">
+        <summary>Com es calculen les xifres?</summary>
+        <p>Els tres períodes són els mateixos que es comparen a la primera part de la pràctica. Un acord global busca una solució de conjunt al conflicte. El percentatge és la part d’alto el foc sobre els acords de cada període amb el mateix filtre. El ritme es calcula per any perquè els períodes tenen durades diferents.</p>
+        <p>PA-X registra menys acords entre el 2020 i el 2022 que el 2019 o el 2023. El recompte pot reflectir tant canvis en les negociacions com retards en la recollida.</p>
+      </details>
+    </section>
+
+    <!-- Els capítols posteriors comencen ocults. En obrir-los, el títol
+         amb tabindex -1 rep el focus per orientar la lectura amb teclat. -->
+    <section id="processos" class="capitol alluvial" aria-labelledby="titol-alluvial" hidden>
+      <header class="capitol-cap">
+        <div>
+          <h2 id="titol-alluvial" tabindex="-1">Què se signa després del primer acord global?</h2>
+          <p>En <strong>40 dels 66 processos</strong>, després del primer acord global, PA-X registra algun alto el foc, un document que prepara negociacions o un altre acord global.</p>
+          <p>En <strong>5 processos</strong>, tots els acords posteriors són d’implementació: concreten com s’aplica allò pactat.</p>
+        </div>
+        <a class="accio" href="#burundi" data-capitol>Ves a les cronologies <span aria-hidden="true">→</span></a>
+      </header>
+
+      <figure class="figura-alluvial">
+        <figcaption class="peu-alluvial">
+          <span>Les franges més gruixudes representen més processos. Tria un grup del mig i segueix-ne les franges cap a la dreta.</span>
+          <button type="button" id="tots-els-fluxos" aria-pressed="true">Mostra tots els fluxos</button>
+        </figcaption>
+        <div class="finestra-alluvial">
+          <div class="grafic-alluvial">
+            <div class="passos-alluvial">
+              <span>Punt de partida <small>Primer acord global</small></span>
+              <span>Què se signa primer? <small>El primer dia en què PA-X registra nous acords</small></span>
+              <span>Què se signa amb el temps? <small id="abast-recomptes-alluvial"></small></span>
+            </div>
+            <!-- El canvas només dibuixa les franges. Els noms, els
+                 recomptes i els botons formen part de l'HTML del gràfic. -->
+            <div id="tracat-alluvial">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="detall-alluvial">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="titol-branca"></h3>
+          <p id="lectura-branca"></p>
+          <p id="exemple-irlanda" hidden>Irlanda del Nord és en aquest grup. Després de Belfast hi ha 23 acords d’implementació i una declaració de prenegociació, del 2006.</p>
+          <p id="exemple-branca" hidden>El 2000 es va signar l’acord d’Arusha per posar fi a la guerra civil de Burundi. El text següent que registra PA-X és la Constitució de transició, classificada com un altre acord global. Més endavant també es van signar acords per aplicar allò pactat i acords d’alto el foc.</p>
+        </div>
+        <a id="burundi-des-alluvial" class="accio-secundaria" href="#burundi" data-capitol data-acord="568" hidden>Compara Burundi amb Irlanda del Nord →</a>
+      </div>
+
+      <!-- La definició dels grups i els valors exactes queden disponibles
+           amb un desplegable natiu. La taula es completa a alluvial.js. -->
+      <details class="notes-capitol">
+        <summary>Com es llegeixen els grups i els recomptes?</summary>
+        <p>En 49 dels 66 processos amb acord global, PA-X registra acords en dates posteriors. Al mig es mira només la primera d’aquestes dates. A la dreta, aquella data i totes les següents. El gruix de cada franja indica quants processos hi ha.</p>
+        <p>Dels 66 processos, 22 tenen algun alto el foc posterior, 24 tenen algun document de prenegociació i 26 tenen un altre acord global. En total són 40 processos. Si un procés apareix en més d’una d’aquestes categories, es compta una sola vegada.</p>
+        <dl class="grups-alluvial">
+          <div><dt>Només implementació</dt><dd>El primer dia amb nous acords, tots són per aplicar allò pactat.</dd></div>
+          <div><dt>Un altre tipus d’acord</dt><dd>El primer dia, tots els acords són d’un mateix tipus, com ara un alto el foc o un altre acord global.</dd></div>
+          <div><dt>Diversos tipus</dt><dd>El primer dia se signen acords de més d’un tipus.</dd></div>
+          <div><dt>Sense acords posteriors</dt><dd>PA-X no registra cap acord en una data estrictament posterior al primer acord global.</dd></div>
+        </dl>
+        <table class="temes recomptes-alluvial">
+          <caption>Recomptes entre la columna central i la dreta</caption>
+          <thead><tr><th scope="col">Primera data amb acords posteriors</th><th scope="col">Totes les dates posteriors</th><th scope="col">Processos</th></tr></thead>
+          <tbody id="taula-alluvial"></tbody>
+        </table>
+        <p>Els acords signats el mateix dia que el primer acord global queden fora d’aquesta comparació.</p>
+      </details>
+    </section>
+
+    <section id="burundi" class="capitol" aria-labelledby="titol-burundi" hidden>
+      <header class="capitol-cap">
+        <div>
+          <h2 id="titol-burundi" tabindex="-1">Després del pacte de pau a Burundi i a Irlanda del Nord</h2>
+          <p>Els dos processos surten de branques diferents. El primer dia amb nous acords després de Belfast, PA-X només registra acords per aplicar el pacte. El primer text que registra després d’Arusha és la Constitució de transició, un altre acord global.</p>
+          <p>Posem <strong>Arusha (2000)</strong> i <strong>Belfast (1998)</strong>, també conegut com a Acord de Divendres Sant, al <strong>punt 0</strong> per comparar què es va signar els anys següents.</p>
+        </div>
+        <a class="accio" href="#documents" data-capitol>Compara els documents <span aria-hidden="true">→</span></a>
+      </header>
+
+      <figure class="figura-cronologia">
+        <ul class="llegenda-cronologies" aria-label="Llegenda de les cronologies">
+          <li><span class="simbol-temps alto-el-foc" aria-hidden="true"></span> Alto el foc</li>
+          <li><span class="simbol-temps implementacio" aria-hidden="true"></span> Implementació</li>
+          <li><span class="simbol-temps primer-global" aria-hidden="true"></span> Primer acord global</li>
+          <li><span class="simbol-temps global-posterior" aria-hidden="true"></span> Altres acords globals</li>
+          <li><span class="simbol-temps altra-fase" aria-hidden="true"></span> Altres fases</li>
+        </ul>
+        <div class="finestra-cronologies">
+          <div class="cronologies">
+            <!-- La graella de les dues files i la de l'eix comparteixen
+                 amplada. Els ticks i els punts es calculen amb la mateixa escala. -->
+            <div class="escala-cronologies">
+              <span>Anys respecte del primer acord global</span>
+              <div id="etiquetes-anys" aria-hidden="true"></div>
+            </div>
+            <div class="fila-cronologia">
+              <div class="resum-proces">
+                <h3 id="proces-burundi">Burundi</h3>
+                <p><strong>Punt 0</strong> · Arusha (28/08/2000)</p>
+                <p>18 acords posteriors en quatre fases, entre els quals 6 alto el foc.</p>
+              </div>
+              <div id="marques-burundi" class="marques-cronologia" role="group" aria-labelledby="proces-burundi"></div>
+            </div>
+            <div class="fila-cronologia">
+              <div class="resum-proces">
+                <h3 id="proces-irlanda">Irlanda del Nord</h3>
+                <p><strong>Punt 0</strong> · Belfast (10/04/1998)</p>
+                <p>23 dels 24 acords posteriors són d’implementació.</p>
+              </div>
+              <div id="marques-irlanda" class="marques-cronologia" role="group" aria-labelledby="proces-irlanda"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Cada marca és un acord registrat a PA-X. Selecciona-la per veure’n el detall. Amb teclat, fes servir les fletxes dins de cada fila i Retorn per confirmar.</figcaption>
+      </figure>
+
+      <!-- Totes dues cronologies alimenten la mateixa fitxa. aria-live
+           permet anunciar en bloc el context i el títol quan es tria una marca. -->
+      <div class="acord-cronologia">
+        <div aria-live="polite" aria-atomic="true">
+          <p id="context-acord"></p>
+          <h3 id="nom-acord"></h3>
+        </div>
+        <div class="enllacos-acord">
+          <a id="font-acord" href="https://www.peaceagreements.org/agreements/568/">Fitxa de l’acord a PA-X</a>
+          <a id="ves-a-arusha" class="accio-secundaria" href="#documents" data-capitol>Compara’l amb Arusha →</a>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="documents" class="capitol" aria-labelledby="titol-comparacio-documents" hidden>
+      <header class="capitol-cap">
+        <div>
+          <h2 id="titol-comparacio-documents" tabindex="-1">Què es negocia a Arusha i a l’alto el foc?</h2>
+          <p>Arusha presenta disposicions detallades sobre el repartiment polític del poder. L’alto el foc del 2003 també en fa esment. Els set temes permeten comparar els compromisos sobre seguretat, govern i inclusió.</p>
+        </div>
+        <a class="accio" href="#acords" data-capitol>Torna a la vista anual <span aria-hidden="true">↗</span></a>
+      </header>
+      <!-- Les capçaleres identifiquen els documents i les dates.
+           cronologies.js afegeix una fila per tema amb les dues codificacions. -->
+      <table id="temes-burundi" class="temes">
+        <caption>
+          <span class="marca-tema-clau"><span class="marca-tema present" aria-hidden="true"></span> Present</span>
+          <span class="marca-tema-clau"><span class="marca-tema absent" aria-hidden="true"></span> Absent</span>
+          <span class="criteri-temes">Un tema compta com a present si PA-X hi assigna un codi d’almenys 1. El grau de detall es mostra al repartiment polític del poder.</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Tema</th>
+            <th scope="col">Arusha <time datetime="2000-08-28">28/08/2000</time><span id="total-temes-arusha" class="total-temes"></span></th>
+            <th scope="col">Alto el foc <time datetime="2003-11-16">16/11/2003</time><span id="total-temes-alto-el-foc" class="total-temes"></span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <details class="notes-capitol">
+        <summary>Consulta els dos acords originals</summary>
+        <p>El 2003, el govern de transició de Burundi i un grup rebel que havia quedat fora del pacte inicial van signar un alto el foc. El seu article 2 diu que forma part de l’acord d’Arusha.</p>
+        <div class="documents">
+          <article>
+            <h3>Arusha Peace and Reconciliation Agreement for Burundi</h3>
+            <a href="https://www.peaceagreements.org/agreements/306/">Fitxa d’Arusha a PA-X</a>
+          </article>
+          <article class="document-seleccionat">
+            <h3>The Global Ceasefire Agreement</h3>
+            <a href="https://www.peaceagreements.org/agreements/568/">Fitxa de l’alto el foc a PA-X</a>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <footer id="peu-relat" hidden>
+      <p>Gabriel García Rodríguez · <a href="https://github.com/ggarciarodrig/la-pau-sha-fet-petita">Repositori del projecte</a></p>
+      <p>Font de dades <a href="https://www.peaceagreements.org/downloads/">PA-X Peace Agreements Database, v10</a>.</p>
+      <p>Drets d’autor i de base de dades © University of Edinburgh. Dades derivades de PA-X v10 sota <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

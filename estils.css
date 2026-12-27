@@ -1,0 +1,620 @@
+/* La paleta i la tipografia es defineixen aquí perquè els capítols
+   comparteixin criteri visual. El terracota destaca els alto el foc
+   al gràfic i els resultats del panell de comparació. */
+:root {
+  color-scheme: light;
+  --paper: #f6f3eb;
+  --tinta: #212a24;
+  --suau: #505d54;
+  --linia: #c9c8b9;
+  --accent: #963b2a;
+  --fons-accent: #ead9cc;
+  --verd: #e7ebe1;
+  --serif: "GFS Baskerville", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--tinta);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+/* Fem servir botons i camps natius. Ajustem l'estil comú i fem visible
+   quin control té el focus durant la navegació amb teclat. */
+button, input { font: inherit; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.pagina { width: min(1200px, calc(100% - 64px)); margin: 24px auto 0; }
+
+.capcalera.capitol {
+  min-height: calc(100svh - 3rem);
+  padding: 0;
+}
+.capcalera:not([hidden]) { display: grid; grid-template-rows: auto 1fr; }
+.cos-portada { align-self: center; padding: 2rem 0 3rem; }
+.capcalera-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: .65rem 0;
+  border-top: 3px solid var(--tinta);
+  border-bottom: 1px solid var(--linia);
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* El títol creix amb l'amplada disponible, amb un mínim per conservar
+   la jerarquia en mòbil i un màxim per evitar que domini tota la vista. */
+.capcalera h1 {
+  margin: 0 0 .2em;
+  font: normal clamp(3rem, 9vw, 8rem)/.96 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.capcalera em { display: block; color: var(--accent); font-weight: normal; }
+
+.entradeta {
+  max-width: 48ch;
+  margin: 0 0 1.4rem;
+  color: var(--suau);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+h2, h3, p, figure { margin: 0; }
+h2 { font: normal clamp(1.9rem, 3.2vw, 2.85rem)/1.08 var(--serif); letter-spacing: -.025em; }
+h3 { font: normal 1.5rem/1.15 var(--serif); }
+
+/* L'índex es manté disponible mentre es llegeix un capítol llarg.
+   La ratlla i el fons identifiquen la vista activa amb el mateix patró. */
+#capitols-relat {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: .35rem;
+  padding: .35rem 0;
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--linia);
+  background: var(--paper);
+}
+#capitols-relat[hidden] { display: none; }
+#capitols-relat a {
+  display: grid;
+  place-items: center;
+  min-height: 2.6rem;
+  padding: .35rem .85rem;
+  border-radius: .2rem;
+  box-shadow: inset 0 -2px transparent;
+  color: var(--suau);
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+#capitols-relat a:hover { background: var(--verd); }
+#capitols-relat [aria-current="step"] {
+  color: var(--tinta);
+  background: var(--verd);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.capitol {
+  min-height: min(660px, calc(100svh - 7rem));
+  padding: 1.15rem 0 .65rem;
+}
+/* Només s'anima la vista que s'acaba d'obrir. Les dades del gràfic
+   guarden la posició perquè el lector pugui continuar comparant-les. */
+.capitol:not([hidden]) { animation: entrada-capitol .28s ease-out both; }
+@keyframes entrada-capitol {
+  from { opacity: .52; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.capitol, .capitol h2 { scroll-margin-top: 4.3rem; }
+.capitol-cap {
+  padding: 0 0 .9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: .65rem 1.25rem;
+}
+.capitol-cap > div { flex: 1 1 470px; }
+.capitol-cap p { max-width: 77ch; margin-top: .35rem; color: var(--suau); }
+
+figcaption { color: var(--suau); font-size: .85rem; }
+.filtre { display: flex; align-items: center; gap: .4rem; cursor: pointer; font-size: .86rem; }
+.filtre input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+
+.filtre-anual {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+  padding: .5rem 0;
+  margin-bottom: .45rem;
+  border-top: 1px solid var(--linia);
+}
+figure { min-width: 0; }
+.guia-graella {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+}
+.guia-graella span { color: var(--suau); font-size: .79rem; }
+#troba-burundi {
+  padding: .2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: .81rem;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.graella-finestra {
+  position: relative;
+  overflow-x: auto;
+  /* Deixa espai per a la columna fixa quan el focus ha de fer desplaçar els anys. */
+  scroll-padding-inline-start: 112px;
+  padding: 0 2px 3px;
+}
+
+/* L'amplada de les columnes es manté fixa respecte al contingut. La
+   primera columna reserva espai per a les fases i la resta es reparteix
+   de manera uniforme entre anys. */
+.graella {
+  width: 100%;
+  min-width: 832px;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.graella th { font-weight: 550; text-align: left; }
+.graella thead th { height: 1.4rem; color: var(--suau); font-weight: 500; }
+/* Alineem l'últim any a la dreta perquè el text sencer càpiga dins de
+   la finestra. Els anys intermedis ocults continuen presents a la taula. */
+.graella thead th:last-child { position: relative; }
+.graella thead th:last-child span { position: absolute; right: 0; bottom: .17rem; }
+.graella .any-sense-etiqueta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.graella th:first-child { width: 108px; }
+.graella th, .graella td { padding: 0; border-bottom: 1px solid var(--linia); }
+.graella tbody th {
+  /* El nom de la fase acompanya els anys quan la graella es desplaça. */
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.graella td.inici-periode { border-left: 1px solid var(--linia); }
+.graella .fase-destacada th { color: var(--accent); font-weight: 700; }
+.graella .fase-destacada td { background: #f1e8dd; }
+.graella .any-burundi { color: var(--accent); font-weight: 750; }
+
+/* S'apilen fins a quatre punts per línia dins del botó. Col·locar-los
+   a baix dona la mateixa base visual a totes les cel·les d'una fase,
+   fins i tot quan la quantitat de punts és molt diferent. */
+.cella {
+  display: grid;
+  grid-template-columns: repeat(4, 4px);
+  align-content: end;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  height: 54px;
+  padding: 0 0 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+
+/* El contorn correspon al focus i el fons amb ratlla correspon a la
+   selecció. D'aquesta manera es pot moure el focus sense perdre la
+   referència a la cel·la seleccionada. */
+.cella:focus-visible { position: relative; z-index: 1; outline-offset: -2px; }
+.cella:hover { background: var(--verd); }
+.cella[aria-pressed="true"] { background: var(--fons-accent); box-shadow: inset 0 -2px var(--accent); }
+.punt { width: 4px; height: 4px; background: #59695b; border-radius: 50%; pointer-events: none; }
+.fase-destacada .punt { background: var(--accent); }
+
+/* La fletxa només marca la cel·la que porta al cas. Queda a la part
+   superior, separada dels punts que representen els onze acords. */
+.cella-burundi { position: relative; background: #eeded4; }
+.cella-burundi::before {
+  content: "↗";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+}
+/* El JavaScript afegeix aquesta classe a la graella quan s'exclouen
+   els locals. S'amaguen els punts corresponents dins de cada cel·la
+   i es manté la posició de les columnes i les files. */
+.sense-locals .punt.local { display: none; }
+figcaption { padding-top: .55rem; }
+
+.panell { margin-top: 1.1rem; background: var(--verd); padding: 1rem; }
+.panell-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .6rem 1rem;
+}
+.abast-periodes, .ajuda-filtre { font-size: .78rem; color: var(--suau); }
+.abast-periodes { margin-top: .25rem; }
+.grafics-periodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem 1.5rem;
+}
+.grafic-periodes {
+  --amplada-periode: 4.55rem;
+  --espai-valor: 3.15rem;
+  --separacio-periode: .4rem;
+  margin: .65rem 0 0;
+  padding-top: .5rem;
+  border-top: 1px solid var(--linia);
+}
+.grafic-periodes figcaption { padding: 0; font-size: .87rem; font-weight: 650; color: var(--tinta); }
+.barres-periodes { margin: .2rem 0 0; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.barres-periodes > div {
+  display: grid;
+  grid-template-columns: var(--amplada-periode) minmax(0, 1fr);
+  gap: var(--separacio-periode);
+  align-items: center;
+}
+.barres-periodes dt { white-space: nowrap; }
+.barres-periodes dd {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  min-width: 0;
+  margin: 0;
+  border-left: 1px solid #6d776d;
+}
+.barra-periode {
+  flex: 0 0 calc((100% - var(--espai-valor)) * var(--proporcio));
+  height: .54rem;
+  border-radius: 0 2px 2px 0;
+  background: #456651;
+}
+.grafic-alto-el-foc .barra-periode { background: var(--accent); }
+.valor-periode { font-weight: 650; white-space: nowrap; }
+.escala-periodes {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(var(--amplada-periode) + var(--separacio-periode)) var(--espai-valor);
+  padding-top: .1rem;
+  border-top: 1px solid var(--linia);
+  font-size: .64rem;
+  color: var(--suau);
+}
+.panell fieldset { border: 0; padding: 0; margin: 0; width: min(100%, 14rem); min-width: 0; }
+.panell legend { margin-bottom: .28rem; padding: 0; font-size: .86rem; font-weight: 650; }
+.unitats { display: flex; gap: .2rem; padding: .2rem; background: var(--paper); }
+.unitats label { position: relative; flex: 1; text-align: center; font-size: .78rem; }
+/* El control natiu rep el focus i gestiona l'estat de selecció. El text
+   visible del costat en mostra tant el resultat com el contorn de focus. */
+.unitats input { position: absolute; opacity: 0; }
+.unitats span { display: block; padding: .34rem .1rem; cursor: pointer; }
+.unitats input:checked + span { background: var(--tinta); color: var(--paper); }
+.unitats input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lectura { margin-top: .65rem; font-size: .82rem; color: var(--suau); }
+
+.seleccio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .7rem;
+  border-top: 1px solid var(--linia);
+  border-bottom: 1px solid var(--linia);
+  margin-top: .35rem;
+  padding: .7rem 0;
+}
+.seleccio[hidden] { display: none; }
+.seleccio-titol { font-weight: 650; }
+#seleccio-recompte, #seleccio-cas { color: var(--suau); font-size: .85rem; }
+/* Els enllaços d'acció tenen el mateix espai perquè siguin fàcils de
+   localitzar. El fons fosc assenyala el pas principal i el contorn
+   acompanya els accessos opcionals a un cas o a un document. */
+.accio, .accio-secundaria {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .58rem .8rem;
+  border: 1px solid var(--tinta);
+  border-radius: .2rem;
+  font-size: .87rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.accio { background: var(--tinta); color: var(--paper); }
+.accio-secundaria { background: var(--paper); color: var(--tinta); }
+.accio[hidden], .accio-secundaria[hidden] { display: none; }
+.accio:hover { background: var(--accent); }
+.accio-secundaria:hover { background: var(--verd); border-color: var(--accent); }
+
+/* L'al·luvial conserva l'amplada necessària per llegir les tres
+   columnes. En pantalles petites, només es desplaça dins de la finestra. */
+.finestra-alluvial { overflow-x: auto; }
+.grafic-alluvial { min-width: 850px; }
+
+/* La capçalera divideix l'espai segons la posició dels tres grups
+   de columnes. Les franges comparteixen un sistema de coordenades. */
+.passos-alluvial {
+  display: grid;
+  grid-template-columns: 31% 38% 31%;
+  padding: .6rem 0;
+  border-top: 1px solid var(--linia);
+  border-bottom: 1px solid var(--linia);
+  color: var(--suau);
+  font-size: .79rem;
+  font-weight: 650;
+  text-align: center;
+}
+.passos-alluvial span:first-child { text-align: left; }
+.passos-alluvial span:last-child { text-align: right; }
+.passos-alluvial small { display: block; font-size: .75rem; font-weight: 400; }
+#tracat-alluvial { position: relative; }
+#tracat-alluvial canvas { display: block; width: 100%; height: auto; }
+
+/* Centrem les etiquetes dins del tram vertical del grup corresponent.
+   Les del mig són botons i reben el focus de teclat com qualsevol control. */
+.grup-processos {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: .84rem;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+.grup-processos strong { display: block; margin-bottom: .15rem; font-size: 1.08rem; }
+.resultat-processos { display: flex; align-items: baseline; gap: .35rem; line-height: 1.1; }
+.resultat-processos strong { margin: 0; }
+.resultat-processos strong:empty { display: none; }
+button.grup-processos {
+  padding: .35rem .2rem;
+  border: 0;
+  background: var(--verd);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+button.grup-processos:hover, button.grup-processos[aria-pressed="true"] { background: var(--fons-accent); }
+button.grup-processos[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.peu-alluvial {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .45rem .8rem;
+  padding: 0 0 .55rem;
+}
+#tots-els-fluxos {
+  padding: .25rem .55rem;
+  border: 1px solid var(--linia);
+  color: var(--tinta);
+  background: var(--paper);
+  cursor: pointer;
+}
+#tots-els-fluxos[aria-pressed="true"] { background: var(--verd); font-weight: 650; }
+.detall-alluvial {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  margin: .85rem 0;
+  padding: .8rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--verd);
+}
+.detall-alluvial p { max-width: 75ch; margin-top: .25rem; font-size: .88rem; }
+/* Les notes i la taula alternativa es despleguen amb el control natiu
+   details. La pregunta i la troballa continuen a la vista principal. */
+.notes-capitol { margin: .75rem 0; font-size: .86rem; }
+.notes-capitol summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.notes-capitol p { max-width: 80ch; margin-top: .55rem; color: var(--suau); }
+.recomptes-alluvial { margin: .65rem 0; font-size: .86rem; }
+.recomptes-alluvial caption { text-align: left; }
+.grups-alluvial { display: grid; gap: .55rem; margin: .6rem 0 0; }
+.grups-alluvial dt { font-weight: 650; }
+.grups-alluvial dd { margin: 0; color: var(--suau); }
+.recomptes-alluvial td:last-child, .recomptes-alluvial th:last-child { text-align: right; }
+
+.figura-cronologia { margin-top: .5rem; }
+.llegenda-cronologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin: 0 0 .75rem;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem;
+  color: var(--suau);
+}
+.llegenda-cronologies li { display: flex; align-items: center; gap: .35rem; }
+.finestra-cronologies { overflow-x: auto; }
+.cronologies { min-width: 790px; }
+
+/* La capçalera i les dues files tenen el mateix espai per al gràfic.
+   El zero coincideix perquè la posició es calcula sobre aquest espai. */
+.escala-cronologies, .fila-cronologia {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: .8rem;
+  padding-right: 1rem;
+  border-bottom: 1px solid var(--linia);
+}
+.escala-cronologies {
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+  border-top: 1px solid var(--linia);
+  color: var(--suau);
+  font-size: .75rem;
+}
+#etiquetes-anys { position: relative; }
+.any-relatiu { position: absolute; left: var(--posicio); transform: translateX(-50%); }
+.any-zero { color: var(--tinta); font-weight: 750; }
+.resum-proces { padding: .6rem 0; }
+.resum-proces p { margin-top: .3rem; color: var(--suau); font-size: .78rem; }
+.marques-cronologia {
+  --espai-anotacio: 0px;
+  position: relative;
+  min-height: calc(109px + var(--espai-anotacio));
+}
+#marques-burundi { --espai-anotacio: 18px; }
+.guia-temps {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--posicio);
+  border-left: 1px solid var(--linia);
+  pointer-events: none;
+}
+.guia-zero { border-left: 2px solid #6d776d; }
+
+/* Les formes reforcen el color de la llegenda. El botó de cada marca
+   té més superfície que el símbol per facilitar la selecció. */
+.simbol-temps, .marca-cronologia::before {
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #69706b;
+}
+.simbol-temps.implementacio, .marca-cronologia.implementacio::before {
+  border-radius: 1px;
+  background: #456651;
+}
+.simbol-temps.alto-el-foc, .marca-cronologia.alto-el-foc::before {
+  width: 11px;
+  height: 10px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--accent);
+}
+.simbol-temps.primer-global, .marca-cronologia.primer-global::before,
+.simbol-temps.global-posterior, .marca-cronologia.global-posterior::before {
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.simbol-temps.primer-global, .marca-cronologia.primer-global::before { background: var(--paper); }
+.simbol-temps.global-posterior, .marca-cronologia.global-posterior::before { background: var(--tinta); }
+.marca-cronologia {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: calc(91px + var(--espai-anotacio) + var(--nivell) * 17px);
+  left: var(--posicio);
+  width: 18px;
+  height: 16px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.marca-cronologia::before { content: ""; }
+.marca-cronologia:hover, .marca-cronologia[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--tinta); }
+.marca-cronologia:focus-visible, .marca-cronologia[aria-pressed="true"] { z-index: 1; background: var(--paper); }
+.anotacio-cronologia {
+  position: absolute;
+  left: var(--posicio);
+  top: .3rem;
+  transform: translateX(-50%);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* El detall ocupa un espai estable sota les dues files. Fer clic a una
+   marca en canvia el contingut i deixa la comparació temporal a la vista. */
+.acord-cronologia {
+  margin-top: .85rem;
+  padding: .85rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--verd);
+}
+#context-acord { margin-bottom: .2rem; color: var(--suau); font-size: .83rem; }
+.enllacos-acord { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: .6rem; font-size: .85rem; }
+.documents { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 1rem; }
+.documents article { padding: 1rem; border-top: 2px solid var(--tinta); background: var(--verd); }
+/* El color de la selecció a la graella reapareix a la fitxa de l'alto el
+   foc del 2003. El nom i la data del document també identifiquen la fitxa. */
+.documents article.document-seleccionat { border-color: var(--accent); background: var(--fons-accent); }
+.documents a { font-size: .82rem; }
+.documents h3 { margin: .2rem 0 .6rem; }
+.temes { margin-top: .5rem; width: 100%; max-width: 720px; border-collapse: collapse; font-size: .88rem; }
+.temes th, .temes td { padding: .38rem .5rem; border-bottom: 1px solid var(--linia); text-align: left; }
+.temes tbody th { font-weight: 500; }
+#temes-burundi caption { padding: .3rem 0; color: var(--suau); text-align: left; }
+.estat-tema, .marca-tema-clau { display: flex; align-items: center; gap: .45rem; }
+.marca-tema-clau { display: inline-flex; margin-inline-end: .9rem; }
+.criteri-temes { display: block; margin-top: .25rem; }
+.marca-tema {
+  display: inline-block;
+  width: .9rem;
+  height: .9rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.marca-tema.present { background: var(--accent); }
+.marca-tema.absent { border: 1px solid #6d776d; }
+.nivell-tema { color: var(--tinta); font-size: .78rem; }
+.text-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#temes-burundi time { display: block; color: var(--suau); font-size: .76rem; font-weight: 400; }
+.total-temes { display: block; margin-top: .2rem; font-size: .78rem; font-weight: 650; }
+
+footer { padding: 1rem 0 1.6rem; font-size: .75rem; color: var(--suau); }
+
+/* Les comparacions mantenen l'ordre quan passen a una columna. */
+@media (max-width: 780px) {
+  .grafics-periodes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .pagina { width: calc(100% - 32px); margin-top: 16px; }
+  .entradeta { margin-bottom: 1.3rem; }
+  #capitols-relat { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; }
+  #capitols-relat a { padding-inline: .2rem; font-size: .75rem; }
+  .documents { grid-template-columns: 1fr; }
+}
+
+/* La navegació, els estats i el focus es mantenen amb moviment reduït.
+   La preferència només elimina les animacions i els canvis graduals. */
+@media (prefers-reduced-motion: reduce) {
+  .capitol:not([hidden]) { animation: none; }
+  #capitols-relat a, .accio, .accio-secundaria, .cella, button.grup-processos { transition: none; }
+}
